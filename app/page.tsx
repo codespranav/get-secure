@@ -1,65 +1,106 @@
-import Image from "next/image";
-
+"use client"
+import { useState } from "react";
+import { createClient } from "@supabase/supabase-js";
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    const supabase = createClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL        !,
+        process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!
+      );
+      
+    const [title, setTitle] = useState("");
+    const [description, setDescription] = useState("");
+    const [location, setLocation] = useState("");
+    const [stipend, setStipend] = useState("");
+    const [skillInput, setSkillInput] = useState("");
+    const [skills, setSkills] = useState<string[]>([]);
+
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+      
+        const jobData = {
+          title,
+          description,
+          location,
+          stipend,
+          skills,
+        };
+      
+        console.log(jobData);
+
+        // Here you can send `jobData` to your backend API 
+        const {data, error} = await supabase.from('jobs').insert([jobData]);
+        if(error){
+            console.error("Error inserting job:", error);
+        }
+        else{
+            console.log("Job inserted successfully:", data);
+        }
+      };
+
+    return (
+        <div className="w-full max-w-sm border border-zinc-300 rounded-2xl p-8 mx-auto my-auto">
+            <h2 className="text-xl font-bold text-zinc-800 mb-5.5">Add Job</h2>
+            <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
+                <div className="flex flex-col gap-2.5">
+                    <label className="text-base text-zinc-400">Job Title</label>
+                    <input type="text" placeholder="Enter the Job Title" className="bg-zinc-50 border border-zinc-300 rounded-lg px-4 py-3 text-sm text-zinc-800 placeholder-zinc-400 outline-none focus:border-zinc-500 transition-colors" onChange={(e)=>{setTitle(e.target.value)}} />
+                </div>
+
+                <div className="flex flex-col gap-2.5">
+                    <label className="text-base text-zinc-400">Description</label>
+                    <textarea placeholder="Job Description." rows={4} className="bg-zinc-50 border border-zinc-300 rounded-lg px-4 py-3 text-sm text-zinc-800 placeholder-zinc-400 outline-none focus:border-zinc-500  transition-colors resize-none" onChange={(e)=>{setDescription(e.target.value)}}></textarea>
+                </div>
+
+                <div className="flex flex-col gap-2.5">
+                    <label className="text-base text-zinc-400">Location</label>
+                    <input type="text" placeholder="Enter the Job Location" className="bg-zinc-50 border border-zinc-300 rounded-lg px-4 py-3 text-sm text-zinc-800 placeholder-zinc-400 outline-none focus:border-zinc-500 transition-colors" onChange={(e)=>{setLocation(e.target.value)}}/>
+                </div>
+
+                <div className="flex flex-col gap-2.5">
+                    <label className="text-base text-zinc-400">Stipend</label>
+                    <input type="text" placeholder="Stipend" className="bg-zinc-50 border border-zinc-300 rounded-lg px-4 py-3 text-sm text-zinc-800 placeholder-zinc-400 outline-none focus:border-zinc-500 transition-colors" onChange={(e)=>{setStipend(e.target.value)}}/>
+                </div>
+                <div className="flex flex-col gap-2.5">
+                    <input
+                        value={skillInput}
+                        onChange={(e) => setSkillInput(e.target.value)}
+                        onKeyDown={(e) => {
+                            if (e.key === "Enter") {
+                                e.preventDefault();
+
+                                const skill = skillInput.trim();
+
+                                if (skill && !skills.includes(skill)) {
+                                    setSkills([...skills, skill]);
+                                }
+
+                                setSkillInput("");
+                            }
+                        }}
+                        placeholder="Type skill and press Enter"
+                    />
+                </div>
+
+                {/* show skill */}
+                <div className="flex flex-wrap gap-2 mt-3">
+                    {skills.map((skill) => (
+                        <span
+                            key={skill}
+                            className="px-3 py-1 rounded-full bg-gray-100 text-sm"
+                        >
+                            {skill}
+                            <button
+                                type="button"
+                                onClick={() => setSkills(skills.filter((s) => s !== skill))}
+                                className="ml-2"
+                            >
+                                ×
+                            </button>
+                        </span>
+                    ))}
+                </div>
+                <button className="bg-black hover:bg-black/90 text-white text-base py-3 rounded-lg transition-colors cursor-pointer mt-1">Send Message</button>
+            </form>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+    );
 }
