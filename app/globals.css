@@ -1,6 +1,24 @@
 @import "tailwindcss";
 
-
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter);
+}
+
+@import "tailwindcss";
+
+@theme {
+  --color-primary-purple: #774CED;
+  --color-secondary-purple: #8E6BF1;
+
+  --color-background: #F8F8FB;
+  --color-card-bg: #FFFFFF;
+  --color-border: #E5E7EB;
+
+  --color-text-dark: #171618;
+  --color-text-muted: #5B5865;
+  --color-text-light: #A3A1AB;
+
+  --color-success-green: #18C878;
+  --color-orange: #FF7A2F;
+  --color-soft-orange: #F0D8A7;
 }
