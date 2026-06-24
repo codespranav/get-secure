@@ -27,9 +27,9 @@ export default function PopularCategories() {
           </div>
 
           <div>
-            <h3 className="text-lg font-bold">Web Development</h3>
+            <h3 className="text-lg font-bold">Content Writing</h3>
             <p className="text-base font-semibold text-text-muted">
-              1200+ Jobs
+              50+ Jobs
             </p>
           </div>
         </div>
@@ -40,9 +40,9 @@ export default function PopularCategories() {
           </div>
 
           <div>
-            <h3 className="text-lg font-bold">Web Development</h3>
+            <h3 className="text-lg font-bold">Data Science</h3>
             <p className="text-base font-semibold text-text-muted">
-              1200+ Jobs
+              900+ Jobs
             </p>
           </div>
         </div>
@@ -53,9 +53,9 @@ export default function PopularCategories() {
           </div>
 
           <div>
-            <h3 className="text-lg font-bold">Web Development</h3>
+            <h3 className="text-lg font-bold">UI/UX Designs</h3>
             <p className="text-base font-semibold text-text-muted">
-              1200+ Jobs
+              600+ Jobs
             </p>
           </div>
         </div>
