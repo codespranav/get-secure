@@ -2,11 +2,19 @@ import Image from "next/image";
 import GoogleLogo from '@/public/googlelogo.webp';
 import MicrosoftLogo from '@/public/microsoft.png';
 import { CiBookmark } from "react-icons/ci";
+import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 
 export default function RecentJobs() {
     return (
         <section className="max-w-screen-2xl mx-auto w-full px-4 py-4 lg:px-6">
-            <h2 className="text-xl font-bold">Recent Jobs</h2>
+            <div className="flex justify-between items-center w-full">
+                <h2 className="text-xl font-bold">Recent Jobs</h2>
+                <div className="flex justify-between items-center gap-2 cursor-pointer">
+                    <p className="text-primary-purple font-bold">View All 
+                    </p>
+                    <FaArrowRight className="text-primary-purple"/>
+                </div>
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-4">
                 <div className="rounded-xl border border-zinc-200 p-4 transition-shadow hover:shadow-md">
                     {/* job openings */}
