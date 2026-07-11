@@ -19,7 +19,7 @@ export default function SignupPage() {
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!
   );
 
-  const onSubmitClicked = async (e) => {
+  const onSubmitClicked = async (e: { preventDefault: () => void; }) => {
     e.preventDefault();
 
     setError("");
